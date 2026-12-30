@@ -6,6 +6,10 @@
 #ifndef __Q6_INIT_H__
 #define __Q6_INIT_H__
 int adsp_err_init(void);
+#ifdef CONFIG_AUDIO_ELLIPTIC_ULTRASOUND
+int elliptic_driver_init(void);
+void elliptic_driver_exit(void);
+#endif
 int adm_init(void);
 int afe_init(void);
 int q6asm_init(void);

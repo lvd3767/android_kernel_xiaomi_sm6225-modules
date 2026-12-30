@@ -14,6 +14,9 @@ static int __init audio_q6_init(void)
 	rtac_init();
 	adm_init();
 	afe_init();
+#ifdef CONFIG_AUDIO_ELLIPTIC_ULTRASOUND
+	elliptic_driver_init();
+#endif
 	spk_params_init();
 	q6asm_init();
 	q6lsm_init();
@@ -39,6 +42,9 @@ static void __exit audio_q6_exit(void)
 	voice_exit();
 	q6lsm_exit();
 	q6asm_exit();
+#ifdef CONFIG_AUDIO_ELLIPTIC_ULTRASOUND
+	elliptic_driver_exit();
+#endif
 	afe_exit();
 	spk_params_exit();
 	adm_exit();
