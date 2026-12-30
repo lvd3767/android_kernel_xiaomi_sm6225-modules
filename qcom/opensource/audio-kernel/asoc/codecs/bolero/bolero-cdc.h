@@ -221,7 +221,6 @@ static int bolero_tx_mclk_enable(struct snd_soc_component *c, bool enable)
 
 static inline void bolero_rx_pa_on(struct device *dev)
 {
-	return 0;
 }
 
 #endif /* CONFIG_SND_SOC_BOLERO */

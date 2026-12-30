@@ -11,17 +11,7 @@ endif
 KDIR := $(TOP)/kernel/msm-5.4
 
 ifeq ($(KERNEL_BUILD), 1)
-	ifeq ($(TARGET_SUPPORT), sa525m)
-		AUDIO_ROOT := $(shell pwd)/../../../../sm6225-modules/qcom/opensource/audio-kernel
-	else
-		AUDIO_ROOT := $(KDIR)/techpack/audio
-	endif
-endif
-
-ifeq ($(TARGET_SUPPORT), sa525m)
-	include $(AUDIO_ROOT)/config/sa525mauto.conf
-	export
-	INCS    +=  -include $(AUDIO_ROOT)/config/sa525mautoconf.h
+	AUDIO_ROOT := $(KDIR)/techpack/audio
 endif
 
 ifeq ($(CONFIG_SND_SOC_AUTO), y)
@@ -40,103 +30,86 @@ ifeq ($(CONFIG_SND_SOC_AUTO), y)
 		export
 		INCS    +=  -include $(AUDIO_ROOT)/config/gvmautoconf.h
 	endif
-	ifdef CONFIG_SND_SOC_SA8255
-		include $(AUDIO_ROOT)/config/sa8255auto.conf
+	ifdef CONFIG_SND_SOC_AR
+		include $(AUDIO_ROOT)/config/arauto.conf
 		export
-		INCS    +=  -include $(AUDIO_ROOT)/config/sa8255autoconf.h
+		INCS    +=  -include $(AUDIO_ROOT)/config/arautoconf.h
+	endif
+	ifdef CONFIG_SND_SOC_GVM_SA8295
+		include $(AUDIO_ROOT)/config/sa8295gvmauto.conf
+		export
+		INCS    +=  -include $(AUDIO_ROOT)/config/sa8295gvmautoconf.h
 	endif
 else
-ifeq ($(KERNEL_BUILD), 0)
-        ifeq ($(CONFIG_ARCH_SM6150), y)
-		ifdef CONFIG_SND_SOC_SA6155
-			include $(AUDIO_ROOT)/config/sa6155auto.conf
-			export
-			INCS    +=  -include $(AUDIO_ROOT)/config/sa6155autoconf.h
-		else
-			include $(AUDIO_ROOT)/config/sm6150auto.conf
-			export
-			INCS    +=  -include $(AUDIO_ROOT)/config/sm6150autoconf.h
+	ifeq ($(KERNEL_BUILD), 0)
+			ifeq ($(CONFIG_ARCH_SM6150), y)
+			ifdef CONFIG_SND_SOC_SA6155
+				include $(AUDIO_ROOT)/config/sa6155auto.conf
+				export
+				INCS    +=  -include $(AUDIO_ROOT)/config/sa6155autoconf.h
+			else
+				include $(AUDIO_ROOT)/config/sm6150auto.conf
+				export
+				INCS    +=  -include $(AUDIO_ROOT)/config/sm6150autoconf.h
+			endif
+			endif
+			ifeq ($(CONFIG_ARCH_TRINKET), y)
+					include $(AUDIO_ROOT)/config/sm6150auto.conf
+					export
+					INCS    +=  -include $(AUDIO_ROOT)/config/sm6150autoconf.h
+			endif
+		ifeq ($(CONFIG_ARCH_KONA), y)
+			include $(AUDIO_ROOT)/config/konaauto.conf
+			INCS    +=  -include $(AUDIO_ROOT)/config/konaautoconf.h
 		endif
-        endif
-        ifeq ($(CONFIG_ARCH_TRINKET), y)
-                include $(AUDIO_ROOT)/config/sm6150auto.conf
-                export
-                INCS    +=  -include $(AUDIO_ROOT)/config/sm6150autoconf.h
-        endif
-	ifeq ($(CONFIG_ARCH_KONA), y)
-		include $(AUDIO_ROOT)/config/konaauto.conf
-		INCS    +=  -include $(AUDIO_ROOT)/config/konaautoconf.h
-	endif
-	ifeq ($(CONFIG_ARCH_WAIPIO), y)
-		include $(AUDIO_ROOT)/config/waipioauto.conf
-		INCS    +=  -include $(AUDIO_ROOT)/config/waipioautoconf.h
-	endif
-	ifeq ($(CONFIG_ARCH_KALAMA), y)
-		include $(AUDIO_ROOT)/config/kalamaauto.conf
-		INCS    +=  -include $(AUDIO_ROOT)/config/kalamaautoconf.h
-	endif
-	ifeq ($(CONFIG_ARCH_LITO), y)
-		include $(AUDIO_ROOT)/config/litoauto.conf
-		export
-		INCS    +=  -include $(AUDIO_ROOT)/config/litoautoconf.h
-	endif
-	ifeq ($(CONFIG_ARCH_KHAJE), y)
-		include $(AUDIO_ROOT)/config/bengalauto.conf
-		export
-		INCS    +=  -include $(AUDIO_ROOT)/config/bengalautoconf.h
-	endif
-	ifeq ($(CONFIG_ARCH_MONACO), y)
-		include $(AUDIO_ROOT)/config/monacoauto.conf
-		INCS    +=  -include $(AUDIO_ROOT)/config/monacoautoconf.h
-	endif
-	ifeq ($(CONFIG_ARCH_SM8150), y)
-		ifdef CONFIG_SND_SOC_SA8155
-			include $(AUDIO_ROOT)/config/sa8155auto.conf
+		ifeq ($(CONFIG_ARCH_LAHAINA), y)
+			include $(AUDIO_ROOT)/config/lahainaauto.conf
 			export
-			INCS    +=  -include $(AUDIO_ROOT)/config/sa8155autoconf.h
-		else
-			include $(AUDIO_ROOT)/config/sm8150auto.conf
+			INCS    +=  -include $(AUDIO_ROOT)/config/lahainaautoconf.h
+		endif
+		ifeq ($(CONFIG_ARCH_LITO), y)
+			include $(AUDIO_ROOT)/config/litoauto.conf
 			export
-			INCS    +=  -include $(AUDIO_ROOT)/config/sm8150autoconf.h
+			INCS    +=  -include $(AUDIO_ROOT)/config/litoautoconf.h
+		endif
+		ifeq ($(CONFIG_ARCH_KHAJE), y)
+			include $(AUDIO_ROOT)/config/bengalauto.conf
+			export
+			INCS    +=  -include $(AUDIO_ROOT)/config/bengalautoconf.h
+		endif
+		ifeq ($(CONFIG_ARCH_SM8150), y)
+			ifdef CONFIG_SND_SOC_SA8155
+				include $(AUDIO_ROOT)/config/sa8155auto.conf
+				export
+				INCS    +=  -include $(AUDIO_ROOT)/config/sa8155autoconf.h
+			else
+				include $(AUDIO_ROOT)/config/sm8150auto.conf
+				export
+				INCS    +=  -include $(AUDIO_ROOT)/config/sm8150autoconf.h
+			endif
+		endif
+		ifeq ($(CONFIG_ARCH_QCS405), y)
+			include $(AUDIO_ROOT)/config/qcs405auto.conf
+			export
+			INCS    +=  -include $(AUDIO_ROOT)/config/qcs405autoconf.h
+		endif
+		ifeq ($(CONFIG_ARCH_SDMSHRIKE), y)
+			ifdef CONFIG_SND_SOC_SA8155
+				include $(AUDIO_ROOT)/config/sa8155auto.conf
+				export
+				INCS    +=  -include $(AUDIO_ROOT)/config/sa8155autoconf.h
+			else
+				include $(AUDIO_ROOT)/config/sm8150auto.conf
+				export
+				INCS    +=  -include $(AUDIO_ROOT)/config/sm8150autoconf.h
+			endif
+		endif
+		ifeq ($(CONFIG_QTI_QUIN_GVM), y)
+			include $(AUDIO_ROOT)/config/gvmauto.conf
+			export
+			INCS    +=  -include $(AUDIO_ROOT)/config/gvmautoconf.h
 		endif
 	endif
-	ifeq ($(CONFIG_ARCH_QCS405), y)
-		include $(AUDIO_ROOT)/config/qcs405auto.conf
-		export
-		INCS    +=  -include $(AUDIO_ROOT)/config/qcs405autoconf.h
-	endif
-	ifeq ($(CONFIG_ARCH_SDMSHRIKE), y)
-		ifdef CONFIG_SND_SOC_SA8155
-			include $(AUDIO_ROOT)/config/sa8155auto.conf
-			export
-			INCS    +=  -include $(AUDIO_ROOT)/config/sa8155autoconf.h
-		else
-			include $(AUDIO_ROOT)/config/sm8150auto.conf
-			export
-			INCS    +=  -include $(AUDIO_ROOT)/config/sm8150autoconf.h
-		endif
-	endif
-	ifeq ($(CONFIG_QTI_QUIN_GVM), y)
-		include $(AUDIO_ROOT)/config/gvmauto.conf
-		export
-		INCS    +=  -include $(AUDIO_ROOT)/config/gvmautoconf.h
-	endif
-	ifeq ($(CONFIG_ARCH_SDXLEMUR), y)
-		include $(AUDIO_ROOT)/config/sdxlemurauto.conf
-		export
-		INCS    +=  -include $(AUDIO_ROOT)/config/sdxlemurautoconf.h
-	endif
-	ifeq ($(CONFIG_ARCH_SDXPINN), y)
-		include $(AUDIO_ROOT)/config/sdxpinnauto.conf
-		export
-		INCS    +=  -include $(AUDIO_ROOT)/config/sdxpinnautoconf.h
-	endif
-	ifeq ($(CONFIG_ARCH_SDXBAAGHA), y)
-		include $(AUDIO_ROOT)/config/sdxbaaghaauto.conf
-		export
-		INCS    +=  -include $(AUDIO_ROOT)/config/sdxbaaghaautoconf.h
-	endif
-endif
 endif
 
 # As per target team, build is done as follows:
@@ -165,21 +138,30 @@ COMMON_INC :=	-I$(AUDIO_ROOT)/$(COMMON_DIR)
 
 ############ IPC ############
 
-ifdef CONFIG_MSM_QDSP6_GPR_RPMSG
-GPRV_GLINK += gpr-lite.o
+ifdef CONFIG_MSM_QDSP6_APRV2_RPMSG
+APRV_GLINK += apr.o
+APRV_GLINK += apr_v2.o
+APRV_GLINK += apr_tal_rpmsg.o
 endif
 
-ifdef CONFIG_AUDIO_PKT
-AUDIO_PKT += audio-pkt.o
+ifdef CONFIG_MSM_QDSP6_APRV3_RPMSG
+APRV_GLINK += apr.o
+APRV_GLINK += apr_v3.o
+APRV_GLINK += apr_tal_rpmsg.o
 endif
 
-ifdef CONFIG_AUDIO_CC_IPC
-AUDIO_CC_IPC += audio-cc-ipc.o
+ifdef CONFIG_MSM_QDSP6_APRV2_VM
+APRV_GLINK += apr_vm.o
+APRV_GLINK += apr_v2.o
 endif
 
-LINUX_INC += -Iinclude/linux
+ifdef CONFIG_WCD_DSP_GLINK
+WDSP_GLINK += wcd-dsp-glink.o
+endif
 
-INCS +=	$(COMMON_INC) \
+LINUX_INC +=	-Iinclude/linux
+
+INCS +=		$(COMMON_INC) \
 		$(UAPI_INC)
 
 EXTRA_CFLAGS += $(INCS)
@@ -192,11 +174,14 @@ CDEFINES +=	-DANI_LITTLE_BYTE_ENDIAN \
 		-DANI_OS_TYPE_ANDROID=6 \
 		-DPTT_SOCK_SVC_ENABLE \
 		-Wall\
-		-Wno-error\
+		-Werror\
 		-D__linux__
 
 KBUILD_CPPFLAGS += $(CDEFINES)
 
+ifeq ($(KERNEL_BUILD), 0)
+KBUILD_EXTRA_SYMBOLS +=$(OUT)/obj/vendor/qcom/opensource/audio-kernel/dsp/Module.symvers
+endif
 
 # Currently, for versions of gcc which support it, the kernel Makefile
 # is disabling the maybe-uninitialized warning.  Re-enable it for the
@@ -226,11 +211,10 @@ GCOV_PROFILE := y
 endif
 
 # Module information used by KBuild framework
-obj-$(CONFIG_MSM_QDSP6_GPR_RPMSG) += gpr_dlkm.o
-gpr_dlkm-y := $(GPRV_GLINK)
+obj-$(CONFIG_MSM_QDSP6_APRV2_RPMSG) += apr_dlkm.o
+obj-$(CONFIG_MSM_QDSP6_APRV3_RPMSG) += apr_dlkm.o
+obj-$(CONFIG_MSM_QDSP6_APRV2_VM) += apr_dlkm.o
+apr_dlkm-y := $(APRV_GLINK)
 
-obj-$(CONFIG_AUDIO_PKT) += audio_pkt_dlkm.o
-audio_pkt_dlkm-y := $(AUDIO_PKT)
-
-obj-$(CONFIG_AUDIO_CC_IPC) += audio_cc_ipc_dlkm.o
-audio_cc_ipc_dlkm-y := $(AUDIO_CC_IPC)
+obj-$(CONFIG_WCD_DSP_GLINK) += wglink_dlkm.o
+wglink_dlkm-y := $(WDSP_GLINK)

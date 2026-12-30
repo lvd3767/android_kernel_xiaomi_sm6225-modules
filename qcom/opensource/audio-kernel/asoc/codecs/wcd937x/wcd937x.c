@@ -2346,6 +2346,10 @@ static const struct snd_kcontrol_new wcd937x_snd_controls[] = {
 	SOC_ENUM_EXT("TX CH3 PWR", wcd937x_tx_ch_pwr_level_enum,
 		wcd937x_tx_ch_pwr_level_get, wcd937x_tx_ch_pwr_level_put),
 #ifdef CONFIG_SND_SOC_AW87XXX
+	SOC_ENUM_EXT("aw87xxx_rcv_switch", wcd937x_aw87xxx_mode,
+			wcd937x_aw87xxx_dev0_mode_get, wcd937x_aw87xxx_dev0_mode_set),
+	SOC_ENUM_EXT("aw87xxx_spk_switch", wcd937x_aw87xxx_mode,
+			wcd937x_aw87xxx_dev1_mode_get, wcd937x_aw87xxx_dev1_mode_set),
 	SOC_ENUM_EXT("wcd937x_aw87xxx_dev0_mode",wcd937x_aw87xxx_mode ,
 			wcd937x_aw87xxx_dev0_mode_get, wcd937x_aw87xxx_dev0_mode_set),
 	SOC_ENUM_EXT("wcd937x_aw87xxx_dev1_mode",wcd937x_aw87xxx_mode ,

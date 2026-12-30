@@ -2,7 +2,7 @@
 /*
  *
  * Copyright (C) 2008 Google, Inc.
- * Copyright (c) 2012, 2014, 2017, 2020, 2021 The Linux Foundation. All rights reserved.
+ * Copyright (c) 2012, 2014, 2017, 2020 The Linux Foundation. All rights reserved.
  */
 
 #ifndef _UAPI_LINUX_MSM_AUDIO_H
@@ -90,10 +90,11 @@
 					struct msm_acdb_cmd_device)
 #define AUDIO_GET_ACDB_BLK _IOW(AUDIO_IOCTL_MAGIC, 96,  \
 					struct msm_acdb_cmd_device)
-#define COMPAT_IOCTL_MAP_PHYS_ADDR 97
-#define COMPAT_IOCTL_UNMAP_PHYS_ADDR 98
-#define IOCTL_MAP_PHYS_ADDR _IOW(AUDIO_IOCTL_MAGIC, 97, int)
-#define IOCTL_UNMAP_PHYS_ADDR _IOW(AUDIO_IOCTL_MAGIC, 98, int)
+
+#define AUDIO_REGISTER_ION _IOW(AUDIO_IOCTL_MAGIC, 97, \
+		struct msm_audio_ion_info)
+#define AUDIO_DEREGISTER_ION _IOW(AUDIO_IOCTL_MAGIC, 98, \
+		struct msm_audio_ion_info)
 #define AUDIO_SET_EFFECTS_CONFIG   _IOW(AUDIO_IOCTL_MAGIC, 99, \
 				struct msm_hwacc_effects_config)
 #define AUDIO_EFFECTS_SET_BUF_LEN _IOW(AUDIO_IOCTL_MAGIC, 100, \
@@ -106,11 +107,9 @@
 
 #define AUDIO_PM_AWAKE      _IOW(AUDIO_IOCTL_MAGIC, 105, unsigned int)
 #define AUDIO_PM_RELAX      _IOW(AUDIO_IOCTL_MAGIC, 106, unsigned int)
-#define AUDIO_REGISTER_ION   _IOW(AUDIO_IOCTL_MAGIC, 107, struct msm_audio_ion_info)
-#define AUDIO_DEREGISTER_ION _IOW(AUDIO_IOCTL_MAGIC, 108, struct msm_audio_ion_info)
-#define IOCTL_MAP_HYP_ASSIGN _IOW(AUDIO_IOCTL_MAGIC, 109, int)
-#define IOCTL_UNMAP_HYP_ASSIGN _IOW(AUDIO_IOCTL_MAGIC, 110, int)
-#define	AUDIO_MAX_COMMON_IOCTL_NUM	111
+
+#define	AUDIO_MAX_COMMON_IOCTL_NUM	107
+
 
 #define HANDSET_MIC			0x01
 #define HANDSET_SPKR			0x02
@@ -457,6 +456,7 @@ struct msm_hwacc_effects_config {
 #define ADSP_STREAM_ENCDEC_EVENT			1
 #define ADSP_STREAM_IEC_61937_FMT_UPDATE_EVENT		2
 #define ADSP_STREAM_EVENT_MAX				3
+#define ADSP_ADM_SERVICE_ID				3
 
 struct msm_adsp_event_data {
 	__u32 event_type;
@@ -464,4 +464,17 @@ struct msm_adsp_event_data {
 	__u8 payload[0];
 };
 
+struct module_info_data {
+	__u32 module_id;
+	__u32 instance_id;
+	__u32 be_id;
+	__u32 fe_id;
+};
+
+struct msm_adm_event_data {
+	__u32 event_type;
+	__u32 payload_length;
+	struct module_info_data mod_info;
+	__u8 payload[0];
+};
 #endif

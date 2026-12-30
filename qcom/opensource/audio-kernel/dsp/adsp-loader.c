@@ -11,7 +11,8 @@
 #include <linux/string.h>
 #include <linux/delay.h>
 #include <linux/platform_device.h>
-#include <dsp/spf-core.h>
+#include <dsp/apr_audio-v2.h>
+#include <ipc/apr.h>
 #include <linux/of_device.h>
 #include <linux/sysfs.h>
 #include <linux/workqueue.h>
@@ -27,12 +28,6 @@
 #define IMAGE_UNLOAD_CMD 0
 #define MAX_FW_IMAGES 4
 
-enum spf_subsys_state {
-	SPF_SUBSYS_DOWN,
-	SPF_SUBSYS_UP,
-	SPF_SUBSYS_LOADED,
-	SPF_SUBSYS_UNKNOWN,
-};
 
 static ssize_t adsp_boot_store(struct kobject *kobj,
 	struct kobj_attribute *attr,
@@ -65,6 +60,24 @@ static struct work_struct adsp_ldr_work;
 static struct platform_device *adsp_private;
 static void adsp_loader_unload(struct platform_device *pdev);
 
+
+static void adsp_loader_do(struct platform_device *pdev);
+
+/* APR demande un redemarrage de l'ADSP */
+static void adsp_load_state_notify_cb(enum apr_subsys_state state,
+					void *phandle)
+{
+	struct adsp_loader_private *priv;
+
+	if (!adsp_private || phandle != adsp_private)
+		return;
+	priv = platform_get_drvdata(adsp_private);
+	if (!priv || !priv->pil_h || state != APR_SUBSYS_UNKNOWN)
+		return;
+	rproc_shutdown(priv->pil_h);
+	apr_set_q6_state(APR_SUBSYS_DOWN);
+	adsp_loader_do(adsp_private);
+}
 
 static void adsp_load_fw(struct work_struct *adsp_ldr_work)
 {
@@ -118,7 +131,7 @@ static void adsp_load_fw(struct work_struct *adsp_ldr_work)
 
 	rproc = priv->pil_h;
 	if (!strcmp(rproc->name, "modem")) {
-		if (adsp_state == SPF_SUBSYS_DOWN) {
+		if (adsp_state == APR_SUBSYS_DOWN) {
 			rc = rproc_boot(priv->pil_h);
 			if (IS_ERR(priv->pil_h) || rc) {
 				dev_err(&pdev->dev, "%s: pil get failed,\n",
@@ -126,7 +139,7 @@ static void adsp_load_fw(struct work_struct *adsp_ldr_work)
 				goto fail;
 			}
 
-		} else if (adsp_state == SPF_SUBSYS_LOADED) {
+		} else if (adsp_state == APR_SUBSYS_LOADED) {
 			dev_dbg(&pdev->dev,
 			"%s: MDSP state = %x\n", __func__, adsp_state);
 		}
@@ -137,18 +150,19 @@ static void adsp_load_fw(struct work_struct *adsp_ldr_work)
 
 load_adsp:
 	{
-		adsp_state = spf_core_is_apm_ready();
-		if (adsp_state == SPF_SUBSYS_DOWN) {
+		if (apr_get_q6_state() == APR_SUBSYS_DOWN) {
 			rc = rproc_boot(priv->pil_h);
 			if (rc) {
 				dev_err(&pdev->dev, "%s: pil get failed,\n",
 					__func__);
 				goto fail;
 			}
-		} else if (adsp_state == SPF_SUBSYS_LOADED) {
-		dev_dbg(&pdev->dev,
-			"%s: ADSP state = %x\n", __func__, adsp_state);
+			/* le service UP (PDR) peut deja etre arrive */
+			if (apr_get_q6_state() == APR_SUBSYS_DOWN)
+				apr_set_q6_state(APR_SUBSYS_LOADED);
 		}
+		apr_register_adsp_state_cb(&adsp_load_state_notify_cb,
+					   adsp_private);
 
 		dev_dbg(&pdev->dev, "%s: Q6/ADSP image is loaded\n", __func__);
 		return;
