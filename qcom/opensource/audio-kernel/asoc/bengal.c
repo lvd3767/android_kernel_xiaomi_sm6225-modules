@@ -4522,6 +4522,7 @@ static struct snd_soc_dai_link msm_common_dai_links[] = {
 		.ignore_pmdown_time = 1,
 		.id = MSM_FRONTEND_DAI_VOICEMMODE1,
 		SND_SOC_DAILINK_REG(voicemmode1),
+		.no_host_mode = 1,
 	},
 	{/* hw:x,3 */
 		.name = "MSM VoIP",
@@ -4599,6 +4600,7 @@ static struct snd_soc_dai_link msm_common_dai_links[] = {
 		/* this dainlink has playback support */
 		.ignore_pmdown_time = 1,
 		SND_SOC_DAILINK_REG(auxpcm_hostless),
+		.no_host_mode = 1,
 	},
 	{/* hw:x,9 */
 		.name = MSM_DAILINK_NAME(LowLatency),
@@ -4628,6 +4630,7 @@ static struct snd_soc_dai_link msm_common_dai_links[] = {
 		.ignore_suspend = 1,
 		.id = MSM_FRONTEND_DAI_LSM1,
 		SND_SOC_DAILINK_REG(listen1),
+		.no_host_mode = 1,
 	},
 	/* Multiple Tunnel instances */
 	{/* hw:x,11 */
@@ -4683,6 +4686,7 @@ static struct snd_soc_dai_link msm_common_dai_links[] = {
 		.ignore_suspend = 1,
 		.ignore_pmdown_time = 1,
 		SND_SOC_DAILINK_REG(hdmi_rx_hostless),
+		.no_host_mode = 1,
 	},
 	{/* hw:x,15 */
 		.name = "VoiceMMode2",
@@ -4696,6 +4700,7 @@ static struct snd_soc_dai_link msm_common_dai_links[] = {
 		.ignore_pmdown_time = 1,
 		.id = MSM_FRONTEND_DAI_VOICEMMODE2,
 		SND_SOC_DAILINK_REG(voicemmode2),
+		.no_host_mode = 1,
 	},
 	/* LSM FE */
 	{/* hw:x,16 */
@@ -4708,6 +4713,7 @@ static struct snd_soc_dai_link msm_common_dai_links[] = {
 		.ignore_suspend = 1,
 		.id = MSM_FRONTEND_DAI_LSM2,
 		SND_SOC_DAILINK_REG(listen2),
+		.no_host_mode = 1,
 	},
 	{/* hw:x,17 */
 		.name = "Listen 3 Audio Service",
@@ -4719,6 +4725,7 @@ static struct snd_soc_dai_link msm_common_dai_links[] = {
 		.ignore_suspend = 1,
 		.id = MSM_FRONTEND_DAI_LSM3,
 		SND_SOC_DAILINK_REG(listen3),
+		.no_host_mode = 1,
 	},
 	{/* hw:x,18 */
 		.name = "Listen 4 Audio Service",
@@ -4730,6 +4737,7 @@ static struct snd_soc_dai_link msm_common_dai_links[] = {
 		.ignore_suspend = 1,
 		.id = MSM_FRONTEND_DAI_LSM4,
 		SND_SOC_DAILINK_REG(listen4),
+		.no_host_mode = 1,
 	},
 	{/* hw:x,19 */
 		.name = "Listen 5 Audio Service",
@@ -4741,6 +4749,7 @@ static struct snd_soc_dai_link msm_common_dai_links[] = {
 		.ignore_suspend = 1,
 		.id = MSM_FRONTEND_DAI_LSM5,
 		SND_SOC_DAILINK_REG(listen5),
+		.no_host_mode = 1,
 	},
 	{/* hw:x,20 */
 		.name = "Listen 6 Audio Service",
@@ -4752,6 +4761,7 @@ static struct snd_soc_dai_link msm_common_dai_links[] = {
 		.ignore_suspend = 1,
 		.id = MSM_FRONTEND_DAI_LSM6,
 		SND_SOC_DAILINK_REG(listen6),
+		.no_host_mode = 1,
 	},
 	{/* hw:x,21 */
 		.name = "Listen 7 Audio Service",
@@ -4763,6 +4773,7 @@ static struct snd_soc_dai_link msm_common_dai_links[] = {
 		.ignore_suspend = 1,
 		.id = MSM_FRONTEND_DAI_LSM7,
 		SND_SOC_DAILINK_REG(listen7),
+		.no_host_mode = 1,
 	},
 	{/* hw:x,22 */
 		.name = "Listen 8 Audio Service",
@@ -4774,6 +4785,7 @@ static struct snd_soc_dai_link msm_common_dai_links[] = {
 		.ignore_suspend = 1,
 		.id = MSM_FRONTEND_DAI_LSM8,
 		SND_SOC_DAILINK_REG(listen8),
+		.no_host_mode = 1,
 	},
 	{/* hw:x,23 */
 		.name = MSM_DAILINK_NAME(Media9),
@@ -4881,6 +4893,7 @@ static struct snd_soc_dai_link msm_common_dai_links[] = {
 		 /* this dailink has playback support */
 		.ignore_pmdown_time = 1,
 		SND_SOC_DAILINK_REG(cdcdma_hostless),
+		.no_host_mode = 1,
 	},
 	{/* hw:x,31 */
 		.name = "TX3_CDC_DMA Hostless",
@@ -4891,6 +4904,7 @@ static struct snd_soc_dai_link msm_common_dai_links[] = {
 			    SND_SOC_DPCM_TRIGGER_POST},
 		.ignore_suspend = 1,
 		SND_SOC_DAILINK_REG(tx3_cdcdma_hostless),
+		.no_host_mode = 1,
 	},
 	{/* hw:x,32 */
 		.name = "Tertiary MI2S TX_Hostless",
@@ -4902,6 +4916,7 @@ static struct snd_soc_dai_link msm_common_dai_links[] = {
 		.ignore_suspend = 1,
 		.ignore_pmdown_time = 1,
 		SND_SOC_DAILINK_REG(tert_mi2s_tx_hostless),
+		.no_host_mode = 1,
 	},
 };
 
@@ -4918,6 +4933,7 @@ static struct snd_soc_dai_link msm_common_misc_fe_dai_links[] = {
 		.ignore_pmdown_time = 1,
 		.id = MSM_FRONTEND_DAI_MULTIMEDIA6,
 		SND_SOC_DAILINK_REG(multimedia6),
+		.no_host_mode = 1,
 	},
 	{/* hw:x,34 */
 		.name = "USB Audio Hostless",
@@ -4930,6 +4946,7 @@ static struct snd_soc_dai_link msm_common_misc_fe_dai_links[] = {
 		.ignore_suspend = 1,
 		.ignore_pmdown_time = 1,
 		SND_SOC_DAILINK_REG(usbaudio_hostless),
+		.no_host_mode = 1,
 	},
 	{/* hw:x,35 */
 		.name = "SLIMBUS_7 Hostless",
@@ -4942,6 +4959,7 @@ static struct snd_soc_dai_link msm_common_misc_fe_dai_links[] = {
 		.ignore_suspend = 1,
 		.ignore_pmdown_time = 1,
 		SND_SOC_DAILINK_REG(slimbus7_hostless),
+		.no_host_mode = 1,
 	},
 	{/* hw:x,36 */
 		.name = "Compress Capture",
@@ -4966,6 +4984,7 @@ static struct snd_soc_dai_link msm_common_misc_fe_dai_links[] = {
 		.ignore_suspend = 1,
 		.ignore_pmdown_time = 1,
 		SND_SOC_DAILINK_REG(slimbus8_hostless),
+		.no_host_mode = 1,
 	},
 	{/* hw:x,38 */
 		.name = LPASS_BE_TX_CDC_DMA_TX_5,
@@ -4975,6 +4994,7 @@ static struct snd_soc_dai_link msm_common_misc_fe_dai_links[] = {
 		.ignore_suspend = 1,
 		.ops = &msm_cdc_dma_be_ops,
 		SND_SOC_DAILINK_REG(tx_cdcdma5_tx),
+		.no_host_mode = 1,
 	},
 #ifdef CONFIG_AUDIO_ELLIPTIC_ULTRASOUND
 	{/* hw:x,39 */
@@ -4988,6 +5008,7 @@ static struct snd_soc_dai_link msm_common_misc_fe_dai_links[] = {
 		.ignore_suspend = 1,
 		.ignore_pmdown_time = 1,
 		SND_SOC_DAILINK_REG(cdc_dma_2_hostless),
+		.no_host_mode = 1,
 	},
 #else
 	{/* hw:x,39 */
