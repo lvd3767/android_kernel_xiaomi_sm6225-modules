@@ -43953,12 +43953,22 @@ static void msm_routing_pcm_free_w(struct snd_soc_component *component,
 	msm_routing_pcm_free(pcm);
 }
 
+/* No registers behind this component: 5.15 logs an error and returns
+ * -EIO (seen by DAPM as "connected") when .read is missing.
+ */
+static unsigned int msm_routing_read(struct snd_soc_component *component,
+				     unsigned int reg)
+{
+	return 0;
+}
+
 static struct snd_soc_component_driver msm_soc_routing_component = {
 	.name		= DRV_NAME,
 	.hw_params = msm_routing_pcm_ops_hw_params_w,
 	.close = msm_routing_pcm_ops_close_w,
 	.prepare = msm_routing_pcm_ops_prepare_w,
 	.probe		= msm_routing_probe,
+	.read		= msm_routing_read,
 	.pcm_construct = msm_routing_pcm_new_w,
 	.pcm_destruct = msm_routing_pcm_free_w,
 };

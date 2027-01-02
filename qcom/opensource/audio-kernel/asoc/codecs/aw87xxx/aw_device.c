@@ -197,7 +197,7 @@ static int aw_dev_reg_update(struct aw_device *aw_dev,
 	}
 
 	for (i = 0; i < profile_data->len; i = i + 2) {
-		AW_DEV_LOGI(aw_dev->dev, "reg=0x%02x, val = 0x%02x",
+		AW_DEV_LOGD(aw_dev->dev, "reg=0x%02x, val = 0x%02x",
 			profile_data->data[i], profile_data->data[i + 1]);
 
 		ret = aw_dev_i2c_write_byte(aw_dev, profile_data->data[i],
@@ -486,7 +486,7 @@ static int aw_dev_pid_9b_reg_update(struct aw_device *aw_dev,
 		return ret;
 
 	for (i = 1; i < AW_PID_9B_BIN_REG_CFG_COUNT; i++) {
-		AW_DEV_LOGI(aw_dev->dev, "reg=0x%02x, val = 0x%02x",
+		AW_DEV_LOGD(aw_dev->dev, "reg=0x%02x, val = 0x%02x",
 			i, profile_data->data[i]);
 		reg_val = profile_data->data[i];
 		if (i == AW87XXX_PID_9B_SYSCTRL_REG) {
